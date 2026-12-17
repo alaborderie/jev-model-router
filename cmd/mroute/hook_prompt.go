@@ -29,6 +29,9 @@ func routeForHook(prompt string) (router.Entry, error) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), promptHookBudget)
 	defer cancel()
+	// binary is the path to this executable from os.Executable, and prompt is a
+	// single argv element passed without a shell, so no untrusted command runs.
+	// nosemgrep: dangerous-exec-command
 	cmd := exec.CommandContext(ctx, binary, "route", "--json", prompt)
 	var stdout bytes.Buffer
 	cmd.Stdout = &stdout

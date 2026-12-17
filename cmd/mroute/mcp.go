@@ -23,7 +23,9 @@ func serveMCP(in io.Reader, out io.Writer) error {
 		if err != nil {
 			return "", err
 		}
-		// The prompt is one argv element. No shell parses its contents.
+		// The prompt is one argv element. No shell parses its contents, and
+		// binary is the path to this executable from os.Executable.
+		// nosemgrep: dangerous-exec-command
 		cmd := exec.Command(binary, "run", prompt)
 		output, err := cmd.CombinedOutput()
 		if err != nil {
